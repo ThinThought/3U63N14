@@ -1,28 +1,41 @@
 from __future__ import annotations
 
 import argparse
-import numpy as np
-
-import matplotlib.pyplot as plt
-from matplotlib.animation import FuncAnimation
-
-from demo_show import build_demo_show
-from render import render_frame, render_points
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Render frames for the LED cube show.")
-    parser.add_argument("--fps", type=float, default=None, help="Override FPS from show")
-    parser.add_argument("--start", type=float, default=0.0, help="Start time in seconds")
-    parser.add_argument("--end", type=float, default=None, help="End time in seconds")
-    parser.add_argument("--step", type=float, default=None, help="Time step in seconds")
-    parser.add_argument("--print", dest="do_print", action="store_true", help="Print a small summary per frame")
-    parser.add_argument("--visualize", action="store_true", help="Show a 3D voxel preview window")
-    args = parser.parse_args()
+def add_arguments(parser):
+    parser.add_argument("--fps", type=float, default=None, help="Fotogramas por segundo")
+    parser.add_argument("--start", type=float, default=0.0, help="Inicio en segundos")
+    parser.add_argument("--end", type=float, default=None, help="Fin en segundos")
+    parser.add_argument("--step", type=float, default=None, help="Paso en segundos")
+    parser.add_argument("--print", dest="do_print", action="store_true", help="Mostrar clips por fotograma")
+    parser.add_argument("--visualize", action="store_true", help="Abrir vista previa 3D")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    add_arguments(parser)
+    simulate(parser.parse_args())
+
+
+def simulate(args):
+    import numpy as np
+
+    import matplotlib.pyplot as plt
+    from matplotlib.animation import FuncAnimation
+
+    from cube.simulator.demo_show import build_demo_show
+    from cube.core.render import render_frame, render_points
+
+
 
     show = build_demo_show()
     fps = args.fps if args.fps is not None else show.fps
+    if fps <= 0:
+        raise SystemExit("FPS debe ser positivo")
     step = args.step if args.step is not None else 1.0 / fps
+    if step <= 0:
+        raise SystemExit("FPS y paso deben ser positivos")
     t_end = args.end if args.end is not None else show.duration
     debug_last = ""
     print(f"Config YAML: {show.meta.get('config_loaded', False)} -> {show.meta.get('config_path', 'n/a')}")

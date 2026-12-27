@@ -4,9 +4,9 @@ import numpy as np
 from pathlib import Path
 from typing import Any, Dict, Callable
 
-from show import Show, Clip
-from shapes import sphere_sdf, box_sdf, torus_sdf, star_sdf
-from motion import linear, orbit, helix, ease_in_out, identity
+from cube.core.show import Show, Clip
+from cube.core.shapes import sphere_sdf, box_sdf, torus_sdf, star_sdf
+from cube.core.motion import linear, orbit, helix, ease_in_out, identity
 
 
 def _param_fn(val):

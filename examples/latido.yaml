@@ -1,0 +1,19 @@
+# Dos dibujos binarios propios. El bit más significativo queda a la izquierda.
+drawings:
+  1: "00 00 24 7E 7E 3C 18 00"
+  2: "66 FF FF FF 7E 3C 18 00"
+
+active_count: 2
+animations:
+  - slot: 1
+    start_frame: 1
+    end_frame: 2
+    action: FRONT
+    loops: 3
+    auto_next: true
+  - slot: 2
+    start_frame: 2
+    end_frame: 2
+    action: RISE
+    loops: 2
+    auto_next: true

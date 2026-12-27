@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from shapes import sphere_sdf, box_sdf
-from utils import smootherstep
+from cube.core.shapes import sphere_sdf, box_sdf
+from cube.core.utils import smootherstep
 
 
 def run_checks() -> None:

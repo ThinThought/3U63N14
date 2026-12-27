@@ -3,9 +3,9 @@ from __future__ import annotations
 import numpy as np
 from typing import Dict
 
-from blend import BLEND_MAP
-from show import Show, Clip
-from utils import clamp, smootherstep, resolve_fade, voxel_grid
+from cube.core.blend import BLEND_MAP
+from cube.core.show import Show, Clip
+from cube.core.utils import clamp, smootherstep, resolve_fade, voxel_grid
 
 
 def envelope_weight(t: float, clip: Clip) -> float:
